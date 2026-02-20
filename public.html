@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUP2I CUP 2026 — Projection</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--navy:#030a5c;
+--magenta:#c7175e;
+--white:#ffffff;
+--stroke:rgba(255,255,255,.14);
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Montserrat,system-ui;
+background:
+radial-gradient(1200px 700px at 50% 12%, rgba(255,255,255,.09), transparent 60%),
+radial-gradient(900px 500px at 20% 80%, rgba(199,23,94,.15), transparent 55%),
+var(--navy);
+color:white;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+/* HEADER */
+
+.header{
+text-align:center;
+margin-bottom:40px;
+}
+
+.header h1{
+font-size:42px;
+margin:0;
+font-weight:900;
+letter-spacing:.05em;
+}
+
+.header .sub{
+margin-top:10px;
+opacity:.8;
+font-size:14px;
+letter-spacing:.15em;
+text-transform:uppercase;
+}
+
+/* GROUPS */
+
+.groups{
+width:min(1400px,90vw);
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+}
+
+.group{
+background:rgba(255,255,255,.05);
+border:1px solid var(--stroke);
+border-radius:22px;
+padding:30px;
+min-height:420px;
+display:flex;
+flex-direction:column;
+}
+
+.group h2{
+margin:0 0 25px;
+font-size:28px;
+font-weight:900;
+letter-spacing:.08em;
+text-transform:uppercase;
+text-align:center;
+}
+
+.list{
+display:flex;
+flex-direction:column;
+gap:18px;
+margin-top:10px;
+}
+
+.team{
+padding:18px;
+border-radius:16px;
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.15);
+font-size:24px;
+font-weight:800;
+text-align:center;
+animation:fadeIn .4s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(-15px)}
+to{opacity:1; transform:translateY(0)}
+}
+
+/* LAST ADDED GLOW */
+
+.team.new{
+outline:3px solid var(--magenta);
+box-shadow:0 0 40px rgba(199,23,94,.6);
+}
+
+.powered{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:14px;
+  opacity:.85;
+  font-size:14px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+
+.powered span{
+  opacity:.7;
+}
+
+.powered img{
+  height:32px;
+}
+/* ===== BROADCAST TEAM CARD ===== */
+
+.team{
+display:flex;
+align-items:center;
+gap:18px;
+padding:20px 24px;
+border-radius:18px;
+background: linear-gradient(90deg, #c7175e, #9e1246);
+border:1px solid rgba(255,255,255,.2);
+font-size:24px;
+font-weight:900;
+letter-spacing:.04em;
+animation:fadeIn .4s ease;
+box-shadow:0 14px 40px rgba(0,0,0,.35);
+position:relative;
+overflow:hidden;
+}
+
+/* Bande latérale gauche */
+.team::before{
+content:"";
+position:absolute;
+left:0;
+top:0;
+bottom:0;
+width:8px;
+background:var(--navy);
+}
+
+/* Texte aligné gauche */
+.team span{
+margin-left:18px;
+flex:1;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>SUP2I CUP 2026</h1>
+<div class="sub">Tirage Officiel — Projection</div>
+</div>
+
+<div class="groups">
+<div class="group">
+<h2>Groupe A</h2>
+<div class="list" id="groupA"></div>
+</div>
+
+<div class="group">
+<h2>Groupe B</h2>
+<div class="list" id="groupB"></div>
+</div>
+
+<div class="powered">
+  <span>Powered by</span>
+  <img src="Tecno_Mobile_logo.svg.png" alt="TECNO Logo">
+</div>
+
+</div>
+
+<script>
+
+const STORAGE_STATE = "SUP2I_TIRAGE_STATE";
+
+let previousA = [];
+let previousB = [];
+
+function loadGroups(){
+
+  const data = JSON.parse(localStorage.getItem(STORAGE_STATE));
+  if(!data) return;
+
+  const groupA = data.groupA || [];
+  const groupB = data.groupB || [];
+
+  updateGroup("groupA", groupA, previousA);
+  updateGroup("groupB", groupB, previousB);
+
+  previousA = [...groupA];
+  previousB = [...groupB];
+}
+
+function updateGroup(id, group, previous){
+
+  const container = document.getElementById(id);
+
+  // 🔹 Ne rebuild que si différent
+  if(JSON.stringify(group) === JSON.stringify(previous)) return;
+
+  container.innerHTML = "";
+
+  group.forEach(team=>{
+    const div = document.createElement("div");
+    div.className = "team";
+    div.textContent = team;
+
+    if(!previous.includes(team)){
+      div.classList.add("new");
+      setTimeout(()=>div.classList.remove("new"),2000);
+    }
+
+    container.appendChild(div);
+  });
+}
+
+window.addEventListener("storage", function(e){
+  if(e.key === STORAGE_STATE){
+    loadGroups();
+  }
+});
+
+// Initial load
+loadGroups();
+
+</script>
+
+</body>
+</html>

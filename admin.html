@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SUP2I CUP 2026 — Tirage Officiel</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#030a5c;
+  --magenta:#c7175e;
+  --white:#ffffff;
+  --panel: rgba(255,255,255,.06);
+  --panel2: rgba(255,255,255,.09);
+  --stroke: rgba(255,255,255,.14);
+  --shadow: 0 18px 60px rgba(0,0,0,.45);
+  --radius: 18px;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Montserrat,system-ui,Segoe UI,Arial;
+  color:var(--white);
+  background:
+    radial-gradient(1200px 700px at 50% 12%, rgba(255,255,255,.09), transparent 60%),
+    radial-gradient(900px 500px at 20% 80%, rgba(199,23,94,.15), transparent 55%),
+    var(--navy);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ===== TOPBAR ===== */
+
+.topbar{
+  width:min(1220px,94vw);
+  margin:22px auto 14px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+}
+
+.title .kicker{
+  font-weight:700;
+  letter-spacing:.18em;
+  opacity:.85;
+  font-size:12px;
+  text-transform:uppercase;
+}
+
+.title h1{
+  margin:.35rem 0 0;
+  font-size:28px;
+  font-weight:900;
+}
+
+.title .meta{
+  margin-top:6px;
+  font-size:12px;
+  opacity:.85;
+}
+
+.status{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.pill{
+  background:var(--panel);
+  border:1px solid var(--stroke);
+  padding:10px 12px;
+  border-radius:999px;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(10px);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:38px;
+}
+
+.dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--magenta);
+  box-shadow:0 0 18px rgba(199,23,94,.65);
+}
+
+.muted{opacity:.8;font-size:12px}
+
+/* ===== STAGE ===== */
+
+.stage{
+  width:min(1220px,94vw);
+  margin:0 auto 20px;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:16px;
+}
+
+.card{
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--stroke);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(12px);
+}
+
+/* ===== REVEAL ===== */
+
+.revealCard{
+  padding:18px;
+  position:relative;
+  overflow:hidden;
+}
+
+.bigName{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:175px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(0,0,0,.10);
+  position:relative;
+  overflow:hidden;
+}
+
+.bigName .label{
+  position:absolute;
+  top:12px;left:12px;
+  font-size:11px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  opacity:.75;
+}
+
+.bigName .name{
+  font-weight:900;
+  font-size:52px;
+  text-shadow:0 0 28px rgba(199,23,94,.42);
+}
+
+.bigName .hint{
+  position:absolute;
+  bottom:12px;right:12px;
+  font-size:11px;
+  opacity:.75;
+}
+
+.mag{
+  color:var(--magenta);
+  text-shadow:0 0 20px rgba(199,23,94,.55);
+}
+
+/* ===== BUTTONS ===== */
+
+button{
+  border:none;
+  border-radius:12px;
+  padding:12px 14px;
+  font-family:inherit;
+  font-weight:800;
+  cursor:pointer;
+  transition:.15s;
+}
+
+.btnMag{
+  background:var(--magenta);
+  color:white;
+  box-shadow:0 10px 28px rgba(199,23,94,.25);
+}
+
+.btnMag:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.btnDanger{
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.18);
+  color:white;
+}
+
+/* ===== TEAMS ===== */
+
+.side{
+  padding:16px;
+}
+
+.teamGrid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.teamBtn{
+  background:rgba(255,255,255,.92);
+  color:var(--navy);
+  border-radius:14px;
+  padding:12px;
+  font-weight:900;
+  text-align:left;
+}
+
+.teamBtn small{
+  display:block;
+  font-size:11px;
+  opacity:.7;
+  margin-top:2px;
+}
+
+.teamBtn:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+/* ===== GROUPS ===== */
+
+.groups{
+  width:min(1220px,94vw);
+  margin:0 auto 22px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+
+.groupCard{
+  padding:16px;
+  min-height:240px;
+}
+
+.groupHeader{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+}
+
+.gtitle{
+  font-size:18px;
+  font-weight:900;
+  text-transform:uppercase;
+}
+
+.gcount{
+  font-size:12px;
+  opacity:.85;
+}
+
+.list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:10px;
+}
+
+.chip{
+  padding:12px;
+  border-radius:14px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  animation:slideIn .28s ease;
+}
+
+@keyframes slideIn{
+  from{opacity:0;transform:translateY(-10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== MODAL ===== */
+
+.modal{
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,.55);
+  backdrop-filter:blur(8px);
+  z-index:999;
+}
+
+.modal.show{display:flex}
+
+.modalInner{
+  width:min(980px,92vw);
+  border-radius:22px;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(3,10,92,.95);
+  box-shadow:0 24px 80px rgba(0,0,0,.55);
+  overflow:hidden;
+}
+
+.modalContent{
+  padding:26px;
+  text-align:center;
+}
+
+.countdown{
+  font-size:88px;
+  font-weight:900;
+  text-shadow:0 0 30px rgba(199,23,94,.45);
+}
+
+.modalName{
+  font-size:60px;
+  font-weight:900;
+  margin-top:10px;
+  opacity:0;
+  transform:scale(.92);
+  transition:.22s;
+}
+
+.modalName.show{
+  opacity:1;
+  transform:scale(1);
+}
+
+.modalBar{
+  height:4px;
+  width:0%;
+  background:var(--magenta);
+}
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="title">
+      <div class="kicker">SUP2I CUP 2026</div>
+      <h1>Tirage Officiel — Groupes</h1>
+      <div class="meta">📅 Vendredi <b>20/02/2026</b> • 🎱 Tirage physique • 🎥 Projection Amphi</div>
+    </div>
+
+    <div class="status">
+      <div class="pill">
+        <span class="dot"></span>
+        <div>
+          <b id="drawCounter">Tirage #0</b>
+          <div class="muted" id="remaining">8 équipes restantes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage">
+    
+    <!-- REVEAL -->
+    <div class="card revealCard">
+      <div class="revealTop">
+        <div class="pill" style="box-shadow:none;">
+          <span class="dot"></span>
+          <div>
+            <div class="muted">Équipe sélectionnée</div>
+            <b id="selectedSmall">Aucune</b>
+          </div>
+        </div>
+
+        <div class="pill" style="box-shadow:none;">
+          <div class="muted">Action</div>
+          <b class="mag">Cliquer une équipe → Reveal</b>
+        </div>
+      </div>
+
+      <div class="bigName" aria-live="polite">
+        <div class="label">Écran</div>
+        <div class="name" id="bigName">—</div>
+        <div class="hint">Projection / amphithéâtre</div>
+      </div>
+
+      <div class="controls">
+        <div class="btnRow">
+          <button class="btnMag" id="addA" disabled>Ajouter au Groupe A</button>
+          <button class="btnMag" id="addB" disabled>Ajouter au Groupe B</button>
+          <button class="btnDanger" id="reset">Reset</button>
+        </div>
+      </div>
+
+      <div class="muted" style="margin-top:10px; position:relative;">
+        ✅ Sélectionner une équipe puis l’ajouter à un groupe.
+      </div>
+    </div>
+
+    <!-- TEAMS -->
+    <div class="card side">
+      <h3>Équipes</h3>
+      <div class="muted" style="margin:-4px 0 12px;">
+        Clique une équipe pour lancer le reveal. Elle sera bloquée après ajout.
+      </div>
+      <div class="teamGrid" id="teamGrid"></div>
+    </div>
+
+  </div>
+
+  <!-- GROUPS -->
+  <div class="groups">
+    <div class="card groupCard">
+      <div class="groupHeader">
+        <h2 class="gtitle">Groupe A</h2>
+        <div class="gcount"><span id="countA">0</span> / 4</div>
+      </div>
+      <div class="list" id="groupA"></div>
+    </div>
+
+    <div class="card groupCard">
+      <div class="groupHeader">
+        <h2 class="gtitle">Groupe B</h2>
+        <div class="gcount"><span id="countB">0</span> / 4</div>
+      </div>
+      <div class="list" id="groupB"></div>
+    </div>
+  </div>
+
+  <!-- MODAL REVEAL -->
+  <div class="modal" id="modal">
+    <div class="modalInner">
+      <div class="modalBar" id="modalBar"></div>
+      <div class="modalContent">
+        <div class="modalKicker">TIRAGE EN COURS</div>
+        <p class="countdown" id="countdown">3</p>
+        <div class="modalName" id="modalName">—</div>
+        <div class="modalSub">Révélation officielle</div>
+      </div>
+    </div>
+  </div>
+
+
+
+<script>
+
+/* ================= CONFIG ================= */
+const teams = [
+"BLUE MANE CIGARS","HOTGAME","SAKLOS","LES WINNERS",
+"GOLDEN OBSIDIAN","FOXES FC","FC AKATSUKI","NEMSIS FC"
+];
+
+/* ================= STORAGE KEYS ================= */
+const STORAGE_STATE = "SUP2I_TIRAGE_STATE";
+const STORAGE_REVEAL = "SUP2I_TIRAGE_REVEAL";
+
+/* ================= STATE ================= */
+let selectedTeam = null;
+let drawCount = 0;
+let groupA = [];
+let groupB = [];
+let locked = new Set();
+
+/* ================= UI REFS ================= */
+const teamGrid = document.getElementById("teamGrid");
+const bigName = document.getElementById("bigName");
+const selectedSmall = document.getElementById("selectedSmall");
+const drawCounter = document.getElementById("drawCounter");
+const remaining = document.getElementById("remaining");
+const addA = document.getElementById("addA");
+const addB = document.getElementById("addB");
+const reset = document.getElementById("reset");
+const listA = document.getElementById("groupA");
+const listB = document.getElementById("groupB");
+const countA = document.getElementById("countA");
+const countB = document.getElementById("countB");
+const modal = document.getElementById("modal");
+const countdownEl = document.getElementById("countdown");
+const modalName = document.getElementById("modalName");
+const modalBar = document.getElementById("modalBar");
+
+/* ================= STORAGE ================= */
+
+function saveState(){
+localStorage.setItem(STORAGE_STATE, JSON.stringify({
+groupA,
+groupB,
+drawCount
+}));
+}
+
+function loadState(){
+const data = JSON.parse(localStorage.getItem(STORAGE_STATE));
+if(!data) return;
+
+groupA = data.groupA || [];
+groupB = data.groupB || [];
+drawCount = data.drawCount || 0;
+
+locked = new Set([...groupA, ...groupB]);
+}
+
+function broadcastReveal(team){
+localStorage.setItem(STORAGE_REVEAL, JSON.stringify({
+team,
+timestamp: Date.now()
+}));
+}
+
+/* ================= BUILD TEAMS ================= */
+
+teams.forEach((t)=>{
+const b = document.createElement("button");
+b.className = "teamBtn";
+b.dataset.team = t;
+b.innerHTML = `${t}<small>Équipe</small>`;
+b.addEventListener("click", ()=> setSelection(t));
+teamGrid.appendChild(b);
+});
+
+/* ================= SELECTION ================= */
+
+function setSelection(team){
+if(locked.has(team)) return;
+
+selectedTeam = team;
+selectedSmall.textContent = team;
+bigName.textContent = team;
+
+addA.disabled = false;
+addB.disabled = false;
+
+runReveal(team);
+broadcastReveal(team);
+}
+
+/* ================= REVEAL ================= */
+
+function runReveal(team){
+modal.classList.add("show");
+modalName.textContent = team;
+modalName.classList.remove("show");
+modalBar.style.width = "0%";
+
+let t = 3;
+countdownEl.textContent = t;
+
+const totalMs = 1500;
+const start = Date.now();
+
+const barTimer = setInterval(()=>{
+const p = Math.min(1, (Date.now()-start)/totalMs);
+modalBar.style.width = (p*100)+"%";
+if(p>=1) clearInterval(barTimer);
+},30);
+
+const interval = setInterval(()=>{
+t--;
+countdownEl.textContent = t;
+if(t<=0){
+clearInterval(interval);
+countdownEl.textContent="";
+modalName.classList.add("show");
+setTimeout(()=>modal.classList.remove("show"),800);
+}
+},500);
+}
+
+/* ================= GROUP MANAGEMENT ================= */
+
+function lockTeam(team){
+locked.add(team);
+document.querySelectorAll(".teamBtn").forEach(b=>{
+if(b.dataset.team===team) b.disabled = true;
+});
+}
+
+function clearSelection(){
+selectedTeam = null;
+selectedSmall.textContent = "Aucune";
+bigName.textContent = "—";
+addA.disabled = true;
+addB.disabled = true;
+}
+
+function updateCounts(){
+drawCounter.textContent = `Tirage #${drawCount}`;
+remaining.textContent = `${teams.length - locked.size} équipes restantes`;
+countA.textContent = groupA.length;
+countB.textContent = groupB.length;
+}
+
+function renderGroup(){
+listA.innerHTML="";
+listB.innerHTML="";
+
+groupA.forEach(t=>{
+const chip=document.createElement("div");
+chip.className="chip";
+chip.innerHTML=`<b>${t}</b><span class="tag">A</span>`;
+listA.appendChild(chip);
+});
+
+groupB.forEach(t=>{
+const chip=document.createElement("div");
+chip.className="chip";
+chip.innerHTML=`<b>${t}</b><span class="tag">B</span>`;
+listB.appendChild(chip);
+});
+
+updateCounts();
+}
+
+/* ================= ACTIONS ================= */
+
+addA.addEventListener("click", ()=>{
+if(!selectedTeam || groupA.length>=4) return;
+
+drawCount++;
+groupA.push(selectedTeam);
+lockTeam(selectedTeam);
+
+renderGroup();
+saveState();
+clearSelection();
+});
+
+addB.addEventListener("click", ()=>{
+if(!selectedTeam || groupB.length>=4) return;
+
+drawCount++;
+groupB.push(selectedTeam);
+lockTeam(selectedTeam);
+
+renderGroup();
+saveState();
+clearSelection();
+});
+
+reset.addEventListener("click", ()=>{
+localStorage.removeItem(STORAGE_STATE);
+localStorage.removeItem(STORAGE_REVEAL);
+location.reload();
+});
+
+/* ================= INIT ================= */
+
+loadState();
+renderGroup();
+updateCounts();
+
+</script>
+
+</body>
+</html>
